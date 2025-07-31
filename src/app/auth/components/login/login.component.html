@@ -1,0 +1,56 @@
+<section>
+  <div class="container h-100">
+    <div class="row h-100 justify-content-center align-items-center">
+      <div class="auth-component py-5">
+        <div class="logo text-center">
+          <img src="../../../../assets/imges/logo.png" alt="" />
+        </div>
+        <div class="form-content">
+          <h3>Log In</h3>
+          <p>Welcome Back! Please enter your details</p>
+          <form [formGroup]="loginForm" (ngSubmit)="login(loginForm)">
+            <div class="input-group mb-3">
+              <span class="input-group-text" id="basic-addon1"
+                ><i class="fa-solid fa-mobile-screen"></i
+              ></span>
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Username"
+                aria-label="Username"
+                aria-describedby="basic-addon1"
+                formControlName="email"
+              />
+            </div>
+            <div class="input-group mb-3">
+              <span class="input-group-text" id="basic-addon1"
+                ><i class="fa-solid fa-lock"></i
+              ></span>
+              <input
+                [type]="IsHide ? 'password':'text'"
+                class="form-control"
+                placeholder="password"
+                aria-label="Username"
+                aria-describedby="basic-addon1"
+                formControlName="password"
+              />
+            <a (click)="IsHide=!IsHide" class="input-group-text"> <span  id="basic-addon1"
+                >
+                <i
+                  class="fa-solid"
+                  [class]="IsHide ? 'fa-eye-slash' : 'fa-eye'"></i>
+              </span></a>
+            </div>
+            <div class="links">
+              <a routerLink="/auth/register" class="text-decoration-none text-dark">Register Now?</a>
+              <a routerLink="/auth/forget" class="link-green">Forgot Password?</a>
+            </div>
+            <div class="text-center my-2">
+              <button class="btn-green w-75">Login</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
