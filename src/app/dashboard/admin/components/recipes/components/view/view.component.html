@@ -1,0 +1,25 @@
+
+<section class="view">
+  <div class="mx-auto ">
+    <div mat-dialog-content>
+      <div class="rounded-5 text-center">
+        <img
+          [src]="data.info.imagePath ? imgSrc + data.info.imagePath : emptyImig"
+          class="imgitem rounded-5 "
+          alt=""
+        />
+      </div>
+      <ul>
+        <li  class="mb-2 mt-2">name: <span>{{data.info.name}}</span></li>
+        <li class="mb-2">description: <span>{{data.info.description}}</span></li>
+        <li class="mb-2">price: <span>{{data.info.price}}</span></li>
+        <li class="mb-2">tag: <span>{{data.info.tag?.name}}</span></li>
+        <li class="mb-2">creationDate: <span>{{data.info.creationDate  | date : "dd-MM-yyyy" }}</span></li>
+      </ul>
+   
+      <div mat-dialog-actions class="d-flex justify-content-between">
+        <button mat-button (click)="onNoClick()">Close</button>
+      </div>
+    </div>
+  </div>
+</section>

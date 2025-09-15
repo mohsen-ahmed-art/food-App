@@ -8,13 +8,17 @@ import { SharedModule } from './shared/shared.module';
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { AuthInterceptor } from './core/interceptors/auth.interceptor';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ToastrModule } from 'ngx-toastr';
+import { ProfileUserComponent } from './shared/profile-user/profile-user.component';
+
 
 @NgModule({
   declarations: [
     AppComponent,
-    NotFoundComponent
+    NotFoundComponent,
+    ProfileUserComponent,
+   
   ],
   imports: [
     BrowserModule,
@@ -23,6 +27,8 @@ import { ToastrModule } from 'ngx-toastr';
      NgxDropzoneModule,
        BrowserAnimationsModule, // required animations module
     ToastrModule.forRoot(), // ToastrModule added
+    FormsModule,
+    ReactiveFormsModule
   ],
   providers: [{provide:HTTP_INTERCEPTORS,
     useClass:AuthInterceptor,

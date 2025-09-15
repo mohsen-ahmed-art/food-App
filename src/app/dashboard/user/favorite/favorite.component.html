@@ -1,0 +1,52 @@
+<section>
+    <div class="container">
+     
+        <div class="row">
+              <div class="no-data" *ngIf="listData.length === 0">
+          <img src="../../../../../assets/imges/Group 48102290.png" alt="w-100 No Data" />
+          <h3>No Data !</h3>
+          <p>
+            are you sure you want to delete this item ?  
+            if you are sure just click on delete it
+          </p>
+        </div>
+            <div class="col-md-4 my-5" *ngFor="let item of listData">
+                <mat-card class="example-card" >
+  
+<img [src]="getFullImage(item.recipe.imagePath)" class="imgitem" alt="" />
+  <!-- <img mat-card-image src="https://material.angular.io/assets/img/examples/shiba2.jpg" alt="Photo of a Shiba Inu"> -->
+  <mat-card-content>
+       <ul>
+    <li>name: <span class="liitem">{{item.recipe.name}}</span></li>
+    <li>price: <span class="liitem">{{item.recipe.price}}</span></li>
+    <li>description: <span class="liitem">{{item.recipe.description}}</span></li>
+    <li>creationDate: <span class="liitem">{{item.recipe.creationDate | date : "dd-MM-yyyy" }}</span></li>
+    
+</ul>
+
+  </mat-card-content>
+ 
+   <div class="d-flex justify-content-between">
+     <button class="btn-trans btn" (click)="clos()">clos</button>
+
+    <button class="delet btn"  (click)="deletUeser(item.id)">Delet</button>
+   </div>
+ 
+</mat-card>
+
+
+            </div>
+ <div>
+      <mat-paginator
+        [length]="200"
+        [pageSizeOptions]="[10, 50, 100]"
+        aria-label="Select page"
+        [pageSize]="pageSize"
+        [pageIndex]="pageNumber"
+        (page)="handlePageEvent($event)"
+      >
+      </mat-paginator>
+    </div>
+        </div>
+    </div>
+</section>

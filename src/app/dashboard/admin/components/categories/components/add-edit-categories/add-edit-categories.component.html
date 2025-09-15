@@ -1,0 +1,29 @@
+
+<Section class="add-edit">
+
+    <h1 class="text-center ">{{ isEditMode? "eidit  categories":"Add categories"}}</h1>
+    
+    <div class="text-center">
+        
+        <div class="">
+          
+          
+          
+          <form [formGroup]="addform" (ngSubmit)="onAdditem(addform)">
+            <input type="text"   class="form-control" formControlName="name"
+                name="name"
+                placeholder="Enter name"
+                class="w-100 inputt mt-1">
+
+  <div class="buton  end-0 d-flex justify-content-between">
+   
+  <button class="closbutton btn"  (click)="onNoClick()">Close</button>
+
+ <button class="addbutton btn" type="submit" > 
+    Save
+  </button>
+</div>
+</form></div>
+    </div>
+</Section>
+

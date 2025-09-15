@@ -1,0 +1,76 @@
+ul{
+    list-style:  none;
+    
+}
+li{
+    line-height: 40px;
+    font-size: 17px;
+}
+.imgprfile{
+    width: 100px;
+}
+[_nghost-ng-c2040221903] ngx-dropzone-label {
+  text-align: center;
+  z-index: -1;
+  margin: 10px auto;
+}
+[_nghost-ng-c3821590306] img[_ngcontent-ng-c3821590306] {
+  max-height: 100%;
+  border-radius: 5px;
+  opacity: 5 !important;
+}
+[_nghost-ng-c3821590306]:hover img[_ngcontent-ng-c3821590306],
+[_nghost-ng-c3821590306]:focus img[_ngcontent-ng-c3821590306] {
+  opacity: 1 !important;
+}
+.img-profile{
+  border-radius: 50px  ; 
+}
+.img-profof{
+    // border-radius: 50% !important;
+   width: 30% !important;
+    // overflow:hidden !important;
+}
+::ng-deep ngx-dropzone-image-preview {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;   /* يخليها تاخد عرض كامل dropzone */
+  margin: auto;             /* يخليها في النص */
+}
+
+::ng-deep ngx-dropzone-image-preview img {
+  max-width: 200px;
+  max-height: 200px;
+  object-fit: cover;
+  display: block;
+  margin: auto;
+}
+::ng-deep ngx-dropzone {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.btn-green{
+        width: 103px;
+height: 48px;
+color: #fff;
+opacity: 1;
+top: 944px;
+left: 1253px;
+border-radius: 8px;
+background: #009247;
+border: none;
+}
+.slider{
+     background: #F8F9FB;
+     left: 0px;
+     border-radius: 20px;
+}
+.btn-green1{
+    border: none;
+    color: #fff;
+    background-color: #009247;
+    border-radius: 30px;
+}

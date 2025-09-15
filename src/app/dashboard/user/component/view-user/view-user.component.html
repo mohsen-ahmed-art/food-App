@@ -1,0 +1,25 @@
+<section class="mohsen h-100">
+  <div class="mx-auto justify-content-center align-content-center h-100">
+    <div mat-dialog-content class="h-100">
+      <div class="rounded-5 text-center">
+        <img
+          [src]="data.info.imagePath ? imgSrc + data.info.imagePath : emptyImig"
+          class="imgitem rounded-5 "
+          alt=""
+        />
+      </div>
+      <ul> 
+        <li>name: <span class="spa">{{data.info.name}}</span></li>
+        <li>description: <span class="spa">{{data.info.description}}</span></li>
+        <li>price: <span class="spa">{{data.info.price}}</span></li>
+        <li>tag: <span class="spa">{{data.info.tag?.name}}</span></li>
+        <li>creationDate: <span class="spa">{{data.info.creationDate  | date : "dd-MM-yyyy" }}</span></li>
+      </ul>
+   
+      <div mat-dialog-actions class="d-flex justify-content-between">
+        <button mat-button (click)="onNoClick()">Close</button>
+        <button class="btn-blak" (click)="addfav(data.info.id)">Add to favQ</button>
+      </div>
+    </div>
+  </div>
+</section>

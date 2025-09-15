@@ -15,7 +15,10 @@ baseUrl :string ='https://upskilling-egypt.com:3006/api/v1/'
   intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
    
    let myrequest=request.clone({
-    url:this.baseUrl+request.url
+    url:this.baseUrl+request.url,
+    setHeaders:{
+      Authorization:`${localStorage.getItem('userToken')}`
+    }
    })
    
     return next.handle(myrequest);

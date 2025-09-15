@@ -1,0 +1,42 @@
+  .categories{
+     background-image: url(../../../../../assets/imges/Rectangle.png);   
+        background-position: center center;
+ border-radius: 5px;
+  background-size: cover;
+
+   }
+
+.categories2{
+    button{
+    border:none;
+   width: 224px;
+height: 48px;
+
+opacity: 1;
+top: 315px;
+left: 1186px;
+border-radius: 8px;
+}
+    .btn-green{
+        background-color:   #009247;
+;
+color: white;
+border-radius: 8px;
+
+:hover{
+    opacity: 0.7;
+}
+}}
+.imgitem{
+    width: 56px;
+    height: 56px;
+}
+.no-data {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.no-data img {
+  width: 200px;
+  margin-bottom: 10px;
+}

@@ -1,0 +1,25 @@
+
+<section class="mohsen">
+  <div class="mx-auto text-center">
+    <div mat-dialog-content>
+      <div class="rounded-5">
+        <img
+          [src]="data.info.imagePath ? imgSrc + data.info.imagePath : emptyImig"
+          class="imgitem rounded-5 "
+          alt=""
+        />
+      </div>
+      <ul>
+        <li>email: <span class="btbt">{{data.info.email}}</span></li>
+        <li>userName: <span class="btbt">{{data.info.userName}}</span></li>
+        <li>phoneNumber: <span class="btbt">{{data.info.phoneNumber}}</span></li>
+        <li>country: <span class="btbt">{{data.info.country}}</span></li>
+        <!-- <li>creationDate:{{data.info.creationDate  | date : "dd-MM-yyyy" }}</li> -->
+      </ul>
+   
+      <div mat-dialog-actions class="d-flex justify-content-between">
+        <button mat-button (click)="onNoClick()">Close</button>
+      </div>
+    </div>
+  </div>
+</section>

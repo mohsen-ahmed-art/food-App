@@ -1,0 +1,22 @@
+<section>
+  <div class="my-3">
+<img src="../../../assets/imges/3.png" alt="">
+  </div>
+  <div>
+    <ul>
+        <li *ngFor="let item of menu">
+
+            <a  *ngIf="item.isActive" [routerLink]="item.mneuLink" routerLinkActive="active" >
+
+                <span><i class="fa-solid " [class]="item.icon"></i></span>
+                <span>{{item.title}}</span>
+                
+            </a>
+        </li>
+        <li class="logout"><a (click)="logout()">
+          <span><i class="fa-solid fa-house"></i></span>
+          <span>logout</span></a></li>
+    </ul>
+  </div>
+    
+</section>

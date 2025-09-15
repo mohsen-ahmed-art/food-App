@@ -1,0 +1,168 @@
+<div class="container">
+  <div class="row">
+    <h1 class="fa-bold">profile Me</h1>
+
+    <div class=" slider col-md-3 py-5" *ngIf="usersData">
+      <div class="text-center"><img
+        [src]="usersData.imagePath ? imgSrc + usersData.imagePath : emptyImig"
+        alt=""
+        class="imgprfile"
+      /></div>
+      <!-- <img src="../../../../../../../assets/imges/3.png" class="w-100" alt="" /> -->
+      <ul class="start-0 m-0">
+        <li><a >userName:{{ usersData?.userName }}</a></li>
+        <li>{{ usersData?.email }}</li>
+        <li>country:{{ usersData?.country }}</li>
+        <li>phoneNumber:{{ usersData?.phoneNumber }}</li>
+        <li>Role:{{ usersData?.group?.name }}</li>
+        <li>
+          creationDate:{{
+            usersData?.group?.creationDate | date : "dd-MM-yyyy"
+          }}
+        </li>
+         <li>
+       <button
+        (click)="openDialog()" class="btn-green1">     <i class="fa-solid fa-key"></i>
+        ChangePassword</button>
+        </li>
+      </ul>
+    </div>
+    <div class="col-md-8 mx-auto rounded slider">
+      <form (ngSubmit)="editprofail()" >
+      
+        <div class="text-center my-3" *ngIf="imgsrc">
+          <!-- <img
+            [src]="imgsrc"
+            alt="Profile Image"
+            class="rounded-circle border"
+            width="150"
+            height="150"
+          /> -->
+            <ngx-dropzone (change)="onSelect($event)" [multiple]="false" class="img-profile w-50 mx-auto overflow-hidden">
+
+  <!-- لو عندنا صورة قديمة ومفيش صورة جديدة -->
+  <div *ngIf="imgsrc && files.length === 0" class="w-100 text-center">
+    <img [src]="imgsrc" class="img-profof w-100" style="max-width:100%; max-height:200px; object-fit:cover;" />
+  </div>
+
+  <!-- لو مفيش لا قديمة ولا جديدة -->
+  <ngx-dropzone-label *ngIf="!imgsrc && files.length === 0">
+    Drop it, baby!
+  </ngx-dropzone-label>
+
+  <!-- لو فيه صورة جديدة -->
+  <ngx-dropzone-image-preview
+    [removable]="true"
+    ngProjectAs="ngx-dropzone-preview"
+    *ngFor="let f of files"
+    [file]="f"
+    class="img-profof"
+    (removed)="onRemove(f)">
+    <ngx-dropzone-label>{{ f.name }} ({{ f.type }})</ngx-dropzone-label>
+  </ngx-dropzone-image-preview>
+
+</ngx-dropzone>
+        </div>
+
+ 
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-floating">
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="usersData.userName"
+                name="userName"
+                placeholder="User Name"
+              />
+              <label>User Name</label>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-floating">
+              <input
+                type="email"
+                class="form-control"
+                [(ngModel)]="usersData.email"
+                name="email"
+                placeholder="Email"
+              />
+              <label>Email</label>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-floating">
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="usersData.country"
+                name="country"
+                placeholder="Country"
+              />
+              <label>Country</label>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-floating">
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="usersData.phoneNumber"
+                name="phoneNumber"
+                placeholder="Phone Number"
+              />
+              <label>Phone Number</label>
+            </div>
+          </div>
+        </div>
+    <div class="col-md-8 mx-auto "> <div class="input-group mb-3">
+              <span class="input-group-text" id="basic-addon1"
+                ><i class="fa-solid fa-lock"></i
+              ></span>
+              <input
+                [type]="IsHide ? 'password':'text'"
+                class="form-control"
+                placeholder="confirmPassword"
+                aria-label="confirmPassword"
+                aria-describedby="basic-addon1"
+                name="confirmPassword"
+                 [(ngModel)]="usersData.confirmPassword"
+              />
+            <a (click)="IsHide=!IsHide" class="input-group-text"> <span  id="basic-addon1"
+                >
+                <i
+                  class="fa-solid"
+                  [class]="IsHide ? 'fa-eye-slash' : 'fa-eye'"></i>
+              </span></a>
+            </div></div>
+       <!-- <div class="col-md-6 ">
+          <div class=" form-floating">
+            
+            <input
+            type="password"
+              class="form-control"
+              placeholder="password"
+              aria-label="Username"
+                name="confirmPassword"
+             
+              [(ngModel)]="usersData.confirmPassword"
+            />
+             <a (click)="IsHide=!IsHide" class="input-group-text"> <span  id="basic-addon1"
+                >
+                <i
+                  class="fa-solid"
+                  [class]="IsHide ? 'fa-eye-slash' : 'fa-eye'"></i>
+              </span></a>
+          </div>
+        </div>  -->
+        <div class="text-center my-3">
+          <button type="submit" class="btn btn-green">Save</button>
+        </div>
+      </form>
+      
+    </div>
+  </div>
+</div>
